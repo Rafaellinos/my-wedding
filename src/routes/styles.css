@@ -25,18 +25,6 @@
   font-family: 'Public Sans', sans-serif;
 }
 
-#countdown li {
-  display: inline-block;
-  font-size: 1.5em;
-  list-style-type: none;
-  padding: 1em;
-  text-transform: uppercase;
-}
-
-#countdown span {
-  display: block;
-  font-size: 4.5rem;
-}
 
 .bg-white.transparent-opacity {
   --bs-bg-opacity: 0.5;
@@ -99,10 +87,6 @@ nav a:hover {
   height: 100%;
 }
 
-#contagem-regressiga {
-    display: grid;
-    grid-template-columns: 1fr;
-}
 
 .form-confirmar-presenca {
   width: 100%;
@@ -120,7 +104,11 @@ nav a:hover {
 }
 
 .collage-main-page {
-  max-height: 470px;
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
 }
 
 @media all and (min-width: 1200px) {
@@ -139,20 +127,6 @@ nav a:hover {
     height: 200px;
     width: 250px;
   }
-  .collage-main-page {
-    max-width: 100%;
-  }
-  #countdown h1 {
-    font-size: calc(1.5rem * var(--smaller));
-  }
-
-  #countdown li {
-    font-size: calc(0.725rem * var(--smaller));
-  }
-
-  #countdown li span {
-    font-size: calc(3.155rem * var(--smaller));
-  }
 }
 
 .bg-serenity {
@@ -164,4 +138,173 @@ nav a:hover {
 .main-title {
   color: var(--color-serenety-primary);
   font-family: 'Roboto Condensed', Roboto, sans-serif;
+}
+
+/* ---------- Home ---------- */
+.home {
+  /* espaço para o footer fixo não cobrir o conteúdo */
+  padding-bottom: 5rem;
+}
+
+.since-title {
+  font-size: clamp(1.15rem, 2.5vw + 0.5rem, 1.75rem);
+}
+
+/* ---------- Contador ---------- */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  max-width: 640px;
+  margin: 1rem auto 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(0.5rem, 2vw, 1rem) 0.25rem;
+  border-radius: 0.75rem;
+  background: rgba(121, 166, 202, 0.08);
+}
+
+.countdown-value {
+  font-size: clamp(2rem, 8vw, 4.5rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-size: clamp(0.7rem, 2.2vw, 1.1rem);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Bodas / conquistas ---------- */
+.bodas {
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  text-align: start;
+}
+
+.bodas-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.bodas-header h3 {
+  margin: 0;
+  font-weight: bold;
+}
+
+.bodas-counter {
+  font-size: 0.9rem;
+  color: var(--color-serenety-secondary);
+}
+
+.bodas-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.boda {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(121, 166, 202, 0.35);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.boda-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  background: rgba(121, 166, 202, 0.15);
+}
+
+.boda-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.boda-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.boda-years {
+  font-weight: normal;
+  font-size: 0.8rem;
+  color: var(--color-serenety-secondary);
+}
+
+.boda-meta {
+  font-size: 0.8rem;
+  color: #6c7a89;
+}
+
+.boda-check {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: bold;
+  background: var(--color-serenety-secondary);
+}
+
+.boda--achieved {
+  border-color: var(--color-serenety-primary);
+  background: linear-gradient(90deg, rgba(121, 166, 202, 0.12), #fff 70%);
+}
+
+.boda--achieved .boda-icon {
+  background: var(--color-serenety-primary);
+}
+
+.boda--next {
+  border: 2px dashed var(--color-serenety-primary);
+}
+
+.boda--locked {
+  opacity: 0.55;
+}
+
+.boda--locked .boda-icon {
+  filter: grayscale(1);
+}
+
+.boda-progress {
+  height: 0.4rem;
+  margin-top: 0.4rem;
+  border-radius: 999px;
+  background: rgba(121, 166, 202, 0.2);
+  overflow: hidden;
+}
+
+.boda-progress-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-serenety-primary), var(--color-serenety-secondary));
 }
